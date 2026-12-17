@@ -1,0 +1,53 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peringatan Dini Gambut Sabangau</title>
+<style>
+:root{--bg:#edf1ee;--card:#fff;--ink:#17241f;--mut:#52645c;--line:#cbd6d0;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2521;--ink:#e6eee9;--mut:#9db0a6;--line:#34433d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:960px;margin:auto;padding:16px}h1{line-height:1.15;margin:8px 0}h2{margin:36px 0 8px}
+#banner{padding:16px;border-radius:8px;color:#fff;font-size:1.1rem}
+#timeline{list-style:none;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+#timeline li{background:var(--card);border-top:10px solid;padding:10px}#timeline b{display:block;font-size:1.25rem}
+@media(max-width:640px){#timeline{grid-template-columns:1fr}#timeline li{border-top:0;border-left:10px solid}}
+.scroll{overflow:auto;max-height:340px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
+th{position:sticky;top:0;background:var(--card)}.miss{background:#d6336c33;font-weight:600}
+svg{width:100%;background:var(--card)}svg text{fill:var(--mut);font-size:11px}
+input,select,button{font:inherit;max-width:100%}input[type=range]{width:100%}small{color:var(--mut)}
+</style></head><body><main>
+<h1>Peringatan dini kebakaran gambut Sabangau</h1>
+<small>Alat belajar untuk pengelola dan BPBD. Bukan peringatan resmi.</small>
+
+<p><label for="origin">Data terakhir yang dipakai: hari ke-<output id="day"></output></label>
+<input type="range" id="origin" min="7"></p>
+<div id="banner" role="status"></div>
+<ol id="timeline"></ol>
+<small id="bt"></small>
+
+<h2>Aturan kelas risiko</h2>
+<p>Kelas dasar dari muka air tanah (WT). Naik satu tingkat bila kelembapan tanah &lt; 40. Turun satu tingkat bila rata-rata curah hujan 7 hari ≥ 0,01. Hasil dibatasi Rendah sampai Ekstrem.</p>
+<div class="scroll"><table id="rules"></table></div>
+
+<h2>Grafik data dan imputasi</h2>
+<select id="variable" aria-label="Variabel"><option value="wt">Muka air tanah (m)</option><option value="sm">Kelembapan tanah</option><option value="rf">Curah hujan</option><option value="temp">Suhu permukaan (°C)</option></select>
+<select id="method" aria-label="Metode imputasi"></select>
+<svg id="chart" viewBox="0 0 700 260" role="img" aria-label="Grafik deret waktu"></svg>
+<small>Biru: data asli. Lingkaran oranye: hasil imputasi. Garis merah muda: hari dengan data hilang. Garis putus merah: ambang −0,4 m.</small>
+
+<h2>Evaluasi imputasi</h2>
+<p>10% nilai yang diketahui disembunyikan secara acak, 30 ulangan. Makin kecil galat makin baik.</p>
+<div class="scroll"><table id="eval"></table></div>
+
+<h2>Tabel data</h2>
+<p><label>Unggah CSV lain (format sama): <input type="file" id="upload" accept=".csv"></label>
+<button id="export">Unduh hasil CSV</button></p>
+<div class="scroll"><table id="data"></table></div>
+
+<h2>Metodologi dan keterbatasan</h2>
+<p><b>Sumber data.</b> 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah, dibagikan dosen dalam format CSV. Variabelnya suhu permukaan, muka air tanah, kelembapan tanah, dan curah hujan. Dataset tidak memuat tanggal, sehingga waktu ditulis sebagai “hari ke-”.</p>
+<p><b>Metode.</b> Data hilang diisi dengan interpolasi linier, spline kubik natural, atau rata-rata bergerak (jendela ±3 hari). Proyeksi dan kelas risiko memakai metode dengan RMSE terkecil per variabel. Muka air dan kelembapan diproyeksikan 4 hari dengan regresi linier 7 titik terakhir, dipilih karena sederhana, mudah dijelaskan, dan mengikuti tren terbaru. Hanya data sampai hari terpilih yang dipakai untuk memproyeksikan.</p>
+<p><b>Asumsi.</b> Curah hujan ke depan dianggap sama dengan rata-rata 7 hari terakhir. Ambang −0,4 m mengacu pada PP No. 57 Tahun 2016. Batas −0,7 m, −1,0 m, kelembapan 40, dan hujan 0,01 adalah aturan buatan sendiri yang belum dikalibrasi dengan data kejadian kebakaran. Satuan kelembapan dan hujan mengikuti dataset.</p>
+<p><b>Keterbatasan.</b> Aplikasi ini <b>bukan alat peringatan resmi</b>. Data hanya dari satu lokasi. Regresi linier tidak mampu menangkap perubahan mendadak, misalnya hujan lebat. Muka air di akhir periode mendatar di sekitar −1,04 m, kemungkinan batas baca sensor, sehingga perlu diperiksa di lapangan. Indeks ini bukan PFVI.</p>
+<p><b>Rujukan.</b> Paket peatfr (github.com/mellygsln/peatfr); Mahdiyasa dkk. (2025), Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532; Taufik dkk. (2022), Agricultural and Forest Meteorology; Syam’ani (2025), Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1, ULM Press (Bab III.D dan III.H); PP No. 57 Tahun 2016. Tanpa pustaka eksternal.</p>
+</main><script src="core.js"></script><script src="app.js"></script></body></html>
